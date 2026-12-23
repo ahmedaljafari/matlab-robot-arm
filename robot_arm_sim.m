@@ -129,6 +129,7 @@ legend("q"+(1:7), Location="eastoutside");
 title("Joint trajectories (solved by damped least-squares IK)");
 exportgraphics(f2, "joint_angles.png");
 exportgraphics(fig, "robot_arm_final.png");
+if ~opts.Live, close([fig f2]); end                    % invisible: nobody else can close them
 
 log = struct("time", time, "q", Q, "toolRef", P, "gripper", G);
 end
